@@ -1,0 +1,13 @@
+pandas
+numpy
+scipy
+matplotlib
+psycopg2-binary
+sqlalchemy
+pyarrow
+python-dotenv
+pydantic
+requests
+pytest
+polygon-api-client
+alpaca-py
