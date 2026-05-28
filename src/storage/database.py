@@ -1,6 +1,7 @@
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
+import pandas as pd
 
 load_dotenv()
 
@@ -59,6 +60,18 @@ def get_latest_date(ticker):
         result = connection.execute(query, {"ticker": ticker})
         latest = result.fetchone()[0]
     return latest
+
+
+def load_prices(tickers=None):
+    engine = get_engine()
+    if tickers is None:
+        query = "SELECT ticker, date, adjusted_close, volume FROM daily_bars ORDER BY ticker, date"
+        df = pd.read_sql(query, engine, parse_dates=["date"])
+    else:
+        placeholders = ",".join([f"'{t}'" for t in tickers])
+        query = f"SELECT ticker, date, adjusted_close, volume FROM daily_bars WHERE ticker IN ({placeholders}) ORDER BY ticker, date"
+        df = pd.read_sql(query, engine, parse_dates=["date"])
+    return df
 
 
 if __name__ == "__main__":
